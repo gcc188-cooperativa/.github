@@ -1,0 +1,100 @@
+# Governança reutilizável da organização GCC188.
+# Chamada típica em cada repositório:
+#
+#   jobs:
+#     governanca:
+#       uses: gcc188-cooperativa/.github/.github/workflows/governanca.yml@master
+#       with:
+#         base_branch: ${{ github.base_ref }}
+#         source_guard: true
+#
+# Os nomes dos checks vistos na proteção de branch são prefixados pelo job chamador
+# (ex.: `governanca / titulo-do-pr`). Confirme o nome real em um PR antes de torná-lo
+# obrigatório.
+name: governanca
+
+on:
+  workflow_call:
+    inputs:
+      base_branch:
+        description: Branch de destino do PR (vazio usa github.base_ref)
+        type: string
+        required: false
+        default: ''
+      source_guard:
+        description: Exige que PRs para master venham de develop ou release-please--*
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  titulo-do-pr:
+    name: titulo-do-pr
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            chore
+            ci
+            test
+            hotfix
+            build
+            perf
+            refactor
+            style
+            revert
+
+  commitlint:
+    name: commitlint
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validar mensagens de commit do PR
+        run: >-
+          npx --no-install commitlint
+          --from "${{ github.event.pull_request.base.sha }}"
+          --to "${{ github.event.pull_request.head.sha }}"
+          --verbose
+
+  source-branch-guard:
+    name: source-branch-guard
+    if: inputs.source_guard && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      BASE_BRANCH: ${{ inputs.base_branch || github.base_ref }}
+      HEAD_BRANCH: ${{ github.head_ref }}
+    steps:
+      - name: Validar origem do PR
+        run: |
+          if [ "$BASE_BRANCH" != "master" ]; then
+            echo "PR para '$BASE_BRANCH': guarda de origem não se aplica."
+            exit 0
+          fi
+          case "$HEAD_BRANCH" in
+            develop|release-please--*)
+              echo "Origem permitida para master: $HEAD_BRANCH"
+              ;;
+            *)
+              echo "PRs para master só podem vir de develop ou release-please--* (recebido: $HEAD_BRANCH)." >&2
+              exit 1
+              ;;
+          esac
