@@ -32,6 +32,13 @@ Ramos de trabalho: `feat/*`, `fix/*`, `docs/*`, `chore/*`, `ci/*`, `test/*`, `ho
 - Todo PR deve citar o cartão do Kanban e os requisitos atendidos.
 - Não reescrever histórico já integrado; não usar _force-push_ em `master`/`develop`.
 
+## Revisão
+
+- O Design (PD08) prevê um revisor que não seja o autor em cada PR.
+- Enquanto houver um único autor humano com permissão de escrita, as proteções de ramo
+  exigem **0 revisores aprovadores**; o GitHub não permite que o autor aprove o próprio PR.
+- Quando houver uma segunda pessoa com escrita, a proteção volta a exigir **1 revisor**.
+
 ## Verificações
 
 - Rode os ganchos locais (`lefthook`) e os mesmos checks do CI antes de abrir o PR.
