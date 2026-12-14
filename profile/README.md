@@ -19,7 +19,7 @@ Protótipo navegável das telas por perfil: <https://gcc188-cooperativa.github.i
 ## Regras de uso do Git (tarefa #21)
 
 - **Modelo de ramos:** Git Flow adaptado em `gcc188-backend` e `gcc188-front` (`master` + `develop`, promoção por _merge commit_); _trunk-based_ protegido em `gcc188-api-contract` e `gcc188-infra` (apenas `master`); `gcc188-docs` é _trunk-based_. Trabalho em ramos curtos (`feat/*`, `fix/*`, `docs/*`, `chore/*`, `ci/*`, `test/*`, `hotfix/*`), integrados por PR revisado.
-- **Proteções:** `master` e `develop` (onde existirem) exigem PR, verificações obrigatórias, conversas resolvidas e ramo atualizado; sem _force-push_, exclusão ou bypass de administrador. A configuração detalhada fica no Design, §“Proteções de ramo”.
+- **Proteções:** `master` (backend, front) exige PR, verificações obrigatórias, conversas resolvidas e ramo atualizado; `develop` exige PR, verificações obrigatórias e conversas resolvidas; em todos os ramos protegidos, sem _force-push_, exclusão ou bypass de administrador. A configuração detalhada fica no Design, §“Proteções de ramo”.
 - **Commits:** _Conventional Commits_ `tipo(escopo): descrição`, com o escopo da área tocada (ex.: `docs(design)`, `feat(usuarios)`, `test(contrato)`). Ganchos locais com lefthook e as mesmas verificações no CI.
 - **Tags:** novas tags seguem `vX.Y.Z`; as tags históricas `V0.1` e `V0.2` da documentação são preservadas. Publicar somente após integrar e testar; o Release Please cria a tag no release (nos repositórios que o usam).
 - **Rastreabilidade:** cada requisito funcional deve ser ligado ao cartão do Kanban, ao PR e ao commit que o implementa; não reescrever histórico já integrado.
