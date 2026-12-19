@@ -6,11 +6,16 @@ labels: enhancement
 
 ## Problema
 
-<!-- Qual necessidade do usuário/negócio. -->
+<!-- Qual necessidade do usuário ou do negócio. -->
 
 ## Proposta
 
-<!-- O que mudar, em qual repositório. -->
+<!-- O que mudar e em qual repositório. -->
+
+## Critérios de aceitação
+
+- [ ]
+- [ ]
 
 ## Rastreabilidade
 
@@ -19,7 +24,8 @@ labels: enhancement
 
 ## Impacto
 
-- API/contrato:
+- Contrato/API:
 - Banco/migração:
 - Front:
 - Infra:
+- Documentação:

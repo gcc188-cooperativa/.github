@@ -4,9 +4,13 @@ about: Reportar um comportamento incorreto
 labels: bug
 ---
 
-## Descrição
+## Comportamento atual
 
-<!-- O que aconteceu e o que era esperado. -->
+<!-- O que aconteceu. -->
+
+## Comportamento esperado
+
+<!-- O que deveria acontecer. -->
 
 ## Reprodução
 
