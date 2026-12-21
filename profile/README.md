@@ -1,6 +1,6 @@
 # Cooperativa de Transportes — GCC188/UFLA
 
-Sistema web de apoio à gestão financeira de uma **cooperativa de transportes**: API REST, interface web (SPA) e ambiente executável em contêineres, desenvolvido na disciplina GCC188 (UFLA, 2026-2). A cooperativa reúne motoristas autônomos (*cooperandos*) que prestam serviços a *clientes*; ela intermedeia o fluxo financeiro — recebe o pagamento do cliente, retém a taxa e repassa o valor líquido ao cooperando — cobrindo contratos com ciclo de aprovação, cronogramas de pagamento, baixas, repasses, despesas e relatórios.
+Sistema web de apoio à gestão financeira de uma **cooperativa de transportes**: API REST, interface web (SPA) e ambiente executável em contêineres, desenvolvido na disciplina GCC188 (UFLA, 2026-2). A cooperativa reúne motoristas autônomos (*Cooperados*) que prestam serviços a *Clientes*; ela intermedeia o fluxo financeiro — recebe o pagamento do Cliente, retém a taxa e repassa o valor líquido ao Cooperado — cobrindo contratos com ciclo de aprovação, cronogramas de pagamento, baixas, repasses, despesas e relatórios.
 
 **Documentação:** [README principal e instruções](https://github.com/gcc188-cooperativa/gcc188-docs#readme) · [Levantamento de Requisitos](https://github.com/gcc188-cooperativa/gcc188-docs/blob/master/Requisitos/Levantamento%20de%20Requisitos.pdf) · [Design](https://github.com/gcc188-cooperativa/gcc188-docs/blob/master/Design/Design.pdf) · [Protótipo navegável](https://gcc188-cooperativa.github.io/gcc188-docs/)
 
