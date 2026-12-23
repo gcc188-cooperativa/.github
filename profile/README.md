@@ -22,7 +22,8 @@ Requisitos: Docker com Compose ≥ 2.24 ou Podman com provider Compose, e `opens
 git clone https://github.com/gcc188-cooperativa/gcc188-infra.git
 cd gcc188-infra
 scripts/up.sh dev            # sobe o sistema completo com imagens públicas do GHCR
-# Acesse https://localhost:8443 — admin@teste.com / admin (credencial local de desenvolvimento)
+# Acesse https://localhost:8443 — administrador inicial em secrets/app.bootstrap.admin.email
+# senha inicial em secrets/app.bootstrap.admin.password (troca obrigatória no primeiro acesso)
 ```
 
 Detalhes de operação, produção e recuperação: [runbook](https://github.com/gcc188-cooperativa/gcc188-infra/blob/master/docs/runbook.md).
